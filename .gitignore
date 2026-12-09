@@ -1,0 +1,39 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ---- 虚拟环境（本地安装产物，不入库）----
+.venv/
+venv/
+env/
+
+# ---- 打包构建产物 ----
+build/
+dist/
+*.spec
+*.zip
+
+# ---- 备份 / 临时文件 ----
+*.bak
+*.bak-*
+*.tmp
+*.temp
+*~
+*.log
+
+# ---- 编辑器 / 操作系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 运行产物（程序导出结果，不入库）----
+*_segmentation.png
+*_no_mask.png
+*.csv.tmp
+
+# 注意：models/*.pt 由 Git LFS 跟踪，不要在此忽略。

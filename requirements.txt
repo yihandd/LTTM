@@ -1,0 +1,9 @@
+# 核心依赖
+# torch / torchvision 会自动检测并使用 GPU（CUDA），无 GPU 时自动 fallback 到 CPU
+torch
+torchvision
+ultralytics
+PyQt6>=6.4
+Pillow>=9.0
+numpy>=1.24
+opencv-python>=4.8

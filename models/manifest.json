@@ -1,0 +1,123 @@
+﻿{
+    "software_version":  "2.0.0-preview",
+    "description":  "YOLO segmentation weights for LTTM Studio. Verify SHA-256 before use.",
+    "models":  [
+                   {
+                       "name":  "YOLO11m",
+                       "file":  "YOLO11m.pt",
+                       "bytes":  45210422,
+                       "sha256":  "67b4a0578655229fd41de653c6b98cf21a55d40d80d3386032c9d9733eba4e89",
+                       "task":  "segment",
+                       "classes":  [
+                                       "upper_epidermis",
+                                       "palisade_tissue",
+                                       "spongy_tissue",
+                                       "lower_epidermis"
+                                   ]
+                   },
+                   {
+                       "name":  "YOLO11n",
+                       "file":  "YOLO11n.pt",
+                       "bytes":  6043940,
+                       "sha256":  "4a5193dd094b5fb8328549546acd148ac3bc4d743c4aefbb008316f4fe57d8ad",
+                       "task":  "segment",
+                       "classes":  [
+                                       "upper_epidermis",
+                                       "palisade_tissue",
+                                       "spongy_tissue",
+                                       "lower_epidermis"
+                                   ]
+                   },
+                   {
+                       "name":  "YOLO11s",
+                       "file":  "YOLO11s.pt",
+                       "bytes":  20630628,
+                       "sha256":  "43900e55ce7e09afa2f0f75dfaa16b3985a573fc8626e6f6d1010f11bf2ecae8",
+                       "task":  "segment",
+                       "classes":  [
+                                       "upper_epidermis",
+                                       "palisade_tissue",
+                                       "spongy_tissue",
+                                       "lower_epidermis"
+                                   ]
+                   },
+                   {
+                       "name":  "YOLO26m",
+                       "file":  "YOLO26m.pt",
+                       "bytes":  54525873,
+                       "sha256":  "7ea04b274bfeb20eb183a34a3cdbf25d88e64527acb56fb06959d99e8dc1bd0d",
+                       "task":  "segment",
+                       "classes":  [
+                                       "upper_epidermis",
+                                       "palisade_tissue",
+                                       "spongy_tissue",
+                                       "lower_epidermis"
+                                   ]
+                   },
+                   {
+                       "name":  "YOLO26n",
+                       "file":  "YOLO26n.pt",
+                       "bytes":  6606493,
+                       "sha256":  "917dc0c6dfc9c5c6f0b9c17eaf5e1c6834af9be19c926356f3f46f233d2eeedc",
+                       "task":  "segment",
+                       "classes":  [
+                                       "upper_epidermis",
+                                       "palisade_tissue",
+                                       "spongy_tissue",
+                                       "lower_epidermis"
+                                   ]
+                   },
+                   {
+                       "name":  "YOLO26s",
+                       "file":  "YOLO26s.pt",
+                       "bytes":  23390941,
+                       "sha256":  "cae3f7857ef450e83b5c504349e5e320a8f28ac49425655b74043ae6b434f441",
+                       "task":  "segment",
+                       "classes":  [
+                                       "upper_epidermis",
+                                       "palisade_tissue",
+                                       "spongy_tissue",
+                                       "lower_epidermis"
+                                   ]
+                   },
+                   {
+                       "name":  "YOLOv8m",
+                       "file":  "YOLOv8m.pt",
+                       "bytes":  54872540,
+                       "sha256":  "3fd6949867b96fdadcd345b5ef68b9c21f9bfa1246ec655f92979bc30b23d8fe",
+                       "task":  "segment",
+                       "classes":  [
+                                       "upper_epidermis",
+                                       "palisade_tissue",
+                                       "spongy_tissue",
+                                       "lower_epidermis"
+                                   ]
+                   },
+                   {
+                       "name":  "YOLOv8n",
+                       "file":  "YOLOv8n.pt",
+                       "bytes":  6821940,
+                       "sha256":  "1afa13c9c93193f3d1ed946afda6b10d1c2a7f30508a0bd04df88a896b181b2f",
+                       "task":  "segment",
+                       "classes":  [
+                                       "upper_epidermis",
+                                       "palisade_tissue",
+                                       "spongy_tissue",
+                                       "lower_epidermis"
+                                   ]
+                   },
+                   {
+                       "name":  "YOLOv8s",
+                       "file":  "YOLOv8s.pt",
+                       "bytes":  23896052,
+                       "sha256":  "e7e40866e0097f920c796438b05d6e9785fdaafccb4240c8ab80081354fbd5c3",
+                       "task":  "segment",
+                       "classes":  [
+                                       "upper_epidermis",
+                                       "palisade_tissue",
+                                       "spongy_tissue",
+                                       "lower_epidermis"
+                                   ]
+                   }
+               ]
+}
