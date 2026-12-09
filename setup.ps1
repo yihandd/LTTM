@@ -1,11 +1,12 @@
-﻿# =====================================================================
-#  LTTM Studio 一键安装与启动
-#  用法：双击 安装并启动.cmd，或在本目录运行：
+# =====================================================================
+#  LTTM Studio - one-click installer and launcher
+#  Usage: double-click install-and-run.cmd, or run in this folder:
 #    powershell -ExecutionPolicy Bypass -File .\setup.ps1
 #
-#  流程：检测 Python -> 创建 .venv -> 安装依赖 -> 下载并校验模型权重 -> 启动
-#  说明：本脚本可重复运行，已完成的步骤会自动跳过。
-#  参数：-NoLaunch  只安装不启动（用于验证或静默部署）
+#  Steps: detect Python -> create .venv -> install deps -> download and
+#         verify model weights -> launch the app
+#  Notes: safe to re-run; finished steps are skipped automatically.
+#  Params: -NoLaunch  install only, do not start the GUI
 # =====================================================================
 
 param([switch]$NoLaunch)
@@ -28,12 +29,12 @@ function Warn($m) { Write-Host "[!] $m" -ForegroundColor Yellow }
 function Err($m)  { Write-Host "[X] $m" -ForegroundColor Red }
 
 Write-Host ""
-Write-Host "  LTTM Studio 安装与启动" -ForegroundColor Green
-Write-Host "  目录: $PSScriptRoot" -ForegroundColor DarkGray
+Write-Host "  LTTM Studio - setup and run" -ForegroundColor Green
+Write-Host "  Folder: $PSScriptRoot" -ForegroundColor DarkGray
 Write-Host ""
 
-# ---------------- 1. 查找合适的 Python ----------------
-Info "检测 Python 环境（需要 3.9 - 3.13）"
+# ---------------- 1. Locate a supported Python ----------------
+Info "Looking for Python 3.9 - 3.13"
 
 $candidates = @(
     @('py', '-3.12'), @('py', '-3.11'), @('py', '-3.10'), @('py', '-3.13'), @('py', '-3'),
@@ -63,41 +64,41 @@ foreach ($c in $candidates) {
         $pyVer = "$maj.$min"
         break
     } else {
-        Warn "跳过 $($c -join ' ') -> Python $maj.$min（不受支持）"
+        Warn "Skipping $($c -join ' ') -> Python $maj.$min (unsupported)"
     }
 }
 
 if (-not $pyExe) {
-    Err "未找到可用的 Python 3.9 - 3.13"
+    Err "No usable Python 3.9 - 3.13 found"
     Write-Host ""
-    Write-Host "  请先安装 Python 3.12（推荐）：" -ForegroundColor Yellow
-    Write-Host "    https://www.python.org/downloads/release/python-3127/" -ForegroundColor Yellow
-    Write-Host "  安装时务必勾选 'Add python.exe to PATH'。" -ForegroundColor Yellow
+    Write-Host "  Please install Python 3.12 (recommended):" -ForegroundColor Yellow
+    Write-Host "    https://www.python.org/downloads/" -ForegroundColor Yellow
+    Write-Host "  Make sure to tick 'Add python.exe to PATH' during setup." -ForegroundColor Yellow
     Write-Host ""
-    Write-Host "  或用 winget 安装：" -ForegroundColor Yellow
+    Write-Host "  Or install via winget:" -ForegroundColor Yellow
     Write-Host "    winget install -e --id Python.Python.3.12" -ForegroundColor Yellow
     Write-Host ""
     exit 1
 }
-Ok "使用 Python $pyVer ($pyExe)"
+Ok "Using Python $pyVer ($pyExe)"
 
-# ---------------- 2. 创建虚拟环境 ----------------
+# ---------------- 2. Create the virtual environment ----------------
 $venvPy = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path $venvPy)) {
-    Info "创建虚拟环境 .venv"
+    Info "Creating virtual environment .venv"
     $venvArgs = @($pyArgs) + @('-m', 'venv', '.venv')
     & $pyExe @venvArgs
     if (-not (Test-Path $venvPy)) {
-        Err "虚拟环境创建失败"
+        Err "Failed to create the virtual environment"
         exit 1
     }
-    Ok "虚拟环境已创建"
+    Ok "Virtual environment created"
 } else {
-    Ok "虚拟环境已存在"
+    Ok "Virtual environment already exists"
 }
 
-# ---------------- 3. 安装依赖 ----------------
-Info "检查 Python 依赖（首次安装约需 5-15 分钟）"
+# ---------------- 3. Install dependencies ----------------
+Info "Checking Python dependencies (first install takes 5-15 min)"
 & $venvPy -m pip install --upgrade pip --quiet 2>$null | Out-Null
 
 $needInstall = $false
@@ -105,24 +106,24 @@ $needInstall = $false
 if ($LASTEXITCODE -ne 0) { $needInstall = $true }
 
 if ($needInstall) {
-    Info "安装 requirements.txt ..."
+    Info "Installing requirements.txt ..."
     & $venvPy -m pip install -r requirements.txt
     if ($LASTEXITCODE -ne 0) {
-        Warn "默认源安装失败，改用国内镜像重试"
+        Warn "Default index failed, retrying with a mirror"
         & $venvPy -m pip install -r requirements.txt -i $Mirror
     }
     & $venvPy -c "import torch, ultralytics, PyQt6, numpy, cv2, PIL" 2>$null
     if ($LASTEXITCODE -ne 0) {
-        Err "依赖安装未完成，请检查网络后重新运行本脚本"
+        Err "Dependency installation incomplete. Check your network and re-run this script."
         exit 1
     }
-    Ok "依赖安装完成"
+    Ok "Dependencies installed"
 } else {
-    Ok "依赖已就绪"
+    Ok "Dependencies already satisfied"
 }
 
-# ---------------- 4. 检查模型权重 ----------------
-Info "检查模型权重"
+# ---------------- 4. Check model weights ----------------
+Info "Checking model weights"
 $modelsDir = Join-Path $PSScriptRoot 'models'
 if (-not (Test-Path $modelsDir)) { New-Item -ItemType Directory -Path $modelsDir | Out-Null }
 
@@ -146,9 +147,9 @@ if (-not $ptFiles -or $ptFiles.Count -eq 0) {
 }
 
 if ($needModels) {
-    Warn "未找到可用的模型权重（可能是 Git LFS 指针文件），开始下载"
+    Warn "No usable weights found (likely Git LFS pointers). Starting download."
 
-    # 代理自动检测
+    # Auto-detect a proxy if GitHub is unreachable
     $curlArgs = @('-L', '--fail', '--connect-timeout', '30', '--retry', '2')
     $direct = $false
     try {
@@ -157,14 +158,14 @@ if ($needModels) {
     if (-not $direct) {
         $reg = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
         if ($reg.ProxyEnable -eq 1 -and $reg.ProxyServer) {
-            Warn "github.com 直连不可用，使用系统代理 $($reg.ProxyServer)"
+            Warn "Direct access to github.com failed, using system proxy $($reg.ProxyServer)"
             $curlArgs += @('--proxy', "http://$($reg.ProxyServer)")
         }
     }
 
     $url = "https://github.com/$RepoOwner/$RepoName/releases/download/$Tag/$ModelsZip"
     $tmp = Join-Path $env:TEMP $ModelsZip
-    Info "下载 $url"
+    Info "Downloading $url"
     $hasCurl = Get-Command curl.exe -ErrorAction SilentlyContinue
     if ($hasCurl) {
         & curl.exe @curlArgs -o $tmp $url
@@ -175,54 +176,54 @@ if ($needModels) {
     }
 
     if (-not $dlOk -or -not (Test-Path $tmp)) {
-        Err "权重下载失败"
-        Write-Host "  请手动下载后解压到 models/ 目录：" -ForegroundColor Yellow
+        Err "Failed to download model weights"
+        Write-Host "  Download manually and extract into models/:" -ForegroundColor Yellow
         Write-Host "  $url" -ForegroundColor Yellow
         exit 1
     }
 
-    Info "解压权重到 models/"
+    Info "Extracting weights into models/"
     Expand-Archive -LiteralPath $tmp -DestinationPath $modelsDir -Force
     Remove-Item $tmp -Force -ErrorAction SilentlyContinue
-    Ok "权重已解压"
+    Ok "Weights extracted"
 } else {
-    Ok "模型权重已就绪"
+    Ok "Model weights already present"
 }
 
-# ---------------- 5. 校验 SHA-256 ----------------
+# ---------------- 5. Verify SHA-256 ----------------
 $manifestPath = Join-Path $PSScriptRoot 'models\manifest.json'
 if (Test-Path $manifestPath) {
-    Info "校验权重 SHA-256"
+    Info "Verifying weight SHA-256"
     try {
         $json = [System.IO.File]::ReadAllText($manifestPath, [System.Text.Encoding]::UTF8)
         $manifest = ($json | ConvertFrom-Json).models
         $bad = 0; $checked = 0
         foreach ($entry in $manifest) {
             $f = Join-Path $modelsDir $entry.file
-            if (-not (Test-Path $f)) { Warn "缺少 $($entry.name).pt"; $bad++; continue }
+            if (-not (Test-Path $f)) { Warn "Missing $($entry.file)"; $bad++; continue }
             $h = (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLower()
             if ($h -eq $entry.sha256.ToLower()) { $checked++ }
-            else { Warn "$($entry.name).pt 校验不通过"; $bad++ }
+            else { Warn "Checksum mismatch: $($entry.file)"; $bad++ }
         }
-        if ($bad -eq 0) { Ok "全部 $checked 个权重校验通过" }
-        else { Warn "$checked 个通过，$bad 个异常（软件仍可运行，但结果可能不可信）" }
+        if ($bad -eq 0) { Ok "All $checked weights verified" }
+        else { Warn "$checked verified, $bad problem(s) - app may still run but results may be unreliable" }
     } catch {
-        Warn "校验过程出错: $($_.Exception.Message)"
+        Warn "Verification error: $($_.Exception.Message)"
     }
 }
 
-# ---------------- 6. 启动 ----------------
+# ---------------- 6. Launch ----------------
 if ($NoLaunch) {
-    Ok "安装完成（-NoLaunch 已跳过启动）"
+    Ok "Setup complete (-NoLaunch skipped the GUI)"
     exit 0
 }
 
-Info "启动 LTTM Studio"
+Info "Starting LTTM Studio"
 & $venvPy (Join-Path $PSScriptRoot 'studio_app.py')
 $code = $LASTEXITCODE
 if ($code -ne 0) {
-    Err "程序退出，代码 $code"
+    Err "Application exited with code $code"
     exit $code
 }
-Ok "程序已正常退出"
+Ok "Application exited normally"
 exit 0
