@@ -4,9 +4,9 @@
 
 It segments four tissue classes (upper epidermis, palisade tissue, spongy tissue, lower epidermis) from transverse leaf sections, measures their thickness under a μm/pixel calibration, and derives anatomical metrics such as palisade/spongy ratio, tightness and looseness. All processing is local; images are never uploaded.
 
-![Measurement view](screenshots/studio_measurement.png)
+![LTTM Studio workspace](screenshots/studio_workspace.png)
 
-> The screenshot uses an **artificial demo scale of 0.5 μm/px**. It does not represent a real calibration of that section, and its numbers must not be used for biological analysis.
+> The screenshot shows a loaded leaf section before calibration and measurement. Enter a valid μm/pixel scale or calibrate against a known scale bar before measuring.
 
 ---
 
