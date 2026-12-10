@@ -19,7 +19,7 @@ try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::
 
 $RepoOwner = '7mmpyrfcc4-web'
 $RepoName  = 'LTTM'
-$Tag       = 'v2.0.0-preview'
+$Tag       = 'v1.0.0'
 $ModelsZip = 'models.zip'
 $Mirror    = 'https://pypi.tuna.tsinghua.edu.cn/simple'
 

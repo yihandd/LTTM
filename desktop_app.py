@@ -56,9 +56,9 @@ ZOOM_MIN, ZOOM_MAX, ZOOM_STEP = 0.05, 8.0, 1.25
 # 版本号与构建日期：启动时打印到控制台（.venv/stdout.log）与自检输出，
 # 便于一眼判断"当前运行的到底是不是最新代码"。
 # 本次构建标记：i18n-inwindow（窗口内语言切换按钮）+ retina-safe 检查。
-APP_VERSION = "2.0.0-preview"
-BUILD_DATE = "2026-11-16"
-BUILD_TAG = "studio-audited"
+APP_VERSION = "1.0.0"
+BUILD_DATE = "2026-12-10"
+BUILD_TAG = "release-1.0.0"
 
 
 # ==================== 推理参数 ====================

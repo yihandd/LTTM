@@ -1,5 +1,7 @@
 # LTTM Studio
 
+**Version 1.0.0 — first public release.**
+
 **Leaf Tissue Thickness Measurement Studio** — a desktop application for measuring tissue thickness in leaf micrographs.
 
 It segments four tissue classes (upper epidermis, palisade tissue, spongy tissue, lower epidermis) from transverse leaf sections, measures their thickness under a μm/pixel calibration, and derives anatomical metrics such as palisade/spongy ratio, tightness and looseness. All processing is local; images are never uploaded.
@@ -55,7 +57,7 @@ The script is idempotent — completed steps are skipped on re-runs. To install 
 
 ### Option 2: standalone EXE (no dependencies)
 
-Best if you would rather not install Python. Download `LTTM_Studio-2.0.0-preview-win64.zip` from [Releases](https://github.com/7mmpyrfcc4-web/LTTM/releases), extract it, and double-click `LTTM_Studio.exe`. The Python runtime, all dependencies and the 9 model weights are bundled — no network access required.
+Best if you would rather not install Python. Download `LTTM_Studio-1.0.0-win64.zip` from [Releases](https://github.com/7mmpyrfcc4-web/LTTM/releases), extract it, and double-click `LTTM_Studio.exe`. The Python runtime, all dependencies and the 9 model weights are bundled — no network access required.
 
 ### Option 3: manual install from source (advanced)
 
@@ -202,7 +204,7 @@ This build passes functional and UI validation, but has **not** undergone indepe
 
 ## Limitations
 
-- This is a **2.0.0-preview** release.
+- This is a **1.0.0** release.
 - Validated only on Windows with Python 3.11 and PyTorch (CPU); CUDA, macOS and Linux are untested.
 - On oblique sections the measured thickness is an axial pixel statistic, not the true thickness along the tissue boundary normal.
 - Batch measurement applies one scale factor to the whole batch; images with different calibrations should be processed separately.

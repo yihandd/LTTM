@@ -244,7 +244,7 @@ class MeasurementWorker(QThread):
                     finally:
                         preview.close()
                         preview = None
-                record.update(model_sha256=weight_hash, software_version='2.0.0-preview')
+                record.update(model_sha256=weight_hash, software_version='1.0.0')
                 record.setdefault('measured_at_utc', datetime.now(timezone.utc).isoformat())
                 records.append(record)
                 self.progress.emit(len(records), len(self.paths))
