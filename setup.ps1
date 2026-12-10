@@ -17,7 +17,7 @@ Set-Location -LiteralPath $PSScriptRoot
 $ProgressPreference = 'SilentlyContinue'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 
-$RepoOwner = '7mmpyrfcc4-web'
+$RepoOwner = 'yihandd'
 $RepoName  = 'LTTM'
 $Tag       = 'v1.0.0'
 $ModelsZip = 'models.zip'

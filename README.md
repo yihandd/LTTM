@@ -46,7 +46,7 @@ The script performs the following automatically:
 | Detect Python | Requires 3.9 – 3.13; prints an install link if missing |
 | Create `.venv` | Isolated virtual environment, leaves your system Python untouched |
 | Install dependencies | Reads `requirements.txt`; falls back to a mirror if the default index fails |
-| Download weights | Fetches `models.zip` from [Releases](https://github.com/7mmpyrfcc4-web/LTTM/releases) and extracts it |
+| Download weights | Fetches `models.zip` from [Releases](https://github.com/yihandd/LTTM/releases) and extracts it |
 | Verify SHA-256 | Compares every weight against `models/manifest.json` |
 | Launch | Runs `studio_app.py` |
 
@@ -57,13 +57,13 @@ The script is idempotent — completed steps are skipped on re-runs. To install 
 
 ### Option 2: standalone EXE (no dependencies)
 
-Best if you would rather not install Python. Download `LTTM_Studio-1.0.0-win64.zip` from [Releases](https://github.com/7mmpyrfcc4-web/LTTM/releases), extract it, and double-click `LTTM_Studio.exe`. The Python runtime, all dependencies and the 9 model weights are bundled — no network access required.
+Best if you would rather not install Python. Download `LTTM_Studio-1.0.0-win64.zip` from [Releases](https://github.com/yihandd/LTTM/releases), extract it, and double-click `LTTM_Studio.exe`. The Python runtime, all dependencies and the 9 model weights are bundled — no network access required.
 
 ### Option 3: manual install from source (advanced)
 
 ```powershell
 git lfs install
-git clone https://github.com/7mmpyrfcc4-web/LTTM.git
+git clone https://github.com/yihandd/LTTM.git
 cd LTTM
 python -m venv .venv
 .venv\Scripts\activate
