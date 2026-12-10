@@ -37,22 +37,29 @@ Write-Host ""
 Info "Looking for Python 3.9 - 3.13"
 
 $candidates = @(
-    @('py', '-3.12'), @('py', '-3.11'), @('py', '-3.10'), @('py', '-3.13'), @('py', '-3'),
-    @('python'), @('python3')
+    @{ Command = 'py'; Args = @('-3.12') },
+    @{ Command = 'py'; Args = @('-3.11') },
+    @{ Command = 'py'; Args = @('-3.10') },
+    @{ Command = 'py'; Args = @('-3.13') },
+    @{ Command = 'python'; Args = @() },
+    @{ Command = 'python3'; Args = @() }
 )
 
+$existingPython = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
+if (Test-Path -LiteralPath $existingPython) {
+    $candidates = @(@{ Command = $existingPython; Args = @() }) + $candidates
+}
 $pyExe  = $null
 $pyArgs = @()
 $pyVer  = $null
 
 foreach ($c in $candidates) {
-    $exe = Get-Command $c[0] -ErrorAction SilentlyContinue
+    $exe = Get-Command $c.Command -ErrorAction SilentlyContinue
     if (-not $exe) { continue }
-    $extra = @()
-    if ($c.Count -gt 1) { $extra = @($c[1]) }
-    $probe = @($extra) + @('-c', 'import sys;print("%d.%d"%sys.version_info[:2])')
+    $extra = @($c.Args)
+    $probe = @($extra) + @('-c', 'import sys;print(str(sys.version_info.major)+chr(46)+str(sys.version_info.minor))')
     try {
-        $v = (& $c[0] @probe 2>$null | Select-Object -First 1)
+        $v = (& $exe.Source @probe 2>$null | Select-Object -First 1)
     } catch { continue }
     if (-not $v) { continue }
     $parts = $v.Trim().Split('.')
@@ -99,7 +106,6 @@ if (-not (Test-Path $venvPy)) {
 
 # ---------------- 3. Install dependencies ----------------
 Info "Checking Python dependencies (first install takes 5-15 min)"
-& $venvPy -m pip install --upgrade pip --quiet 2>$null | Out-Null
 
 $needInstall = $false
 & $venvPy -c "import torch, ultralytics, PyQt6, numpy, cv2, PIL" 2>$null
@@ -136,7 +142,21 @@ function Test-IsLfsPointer($path) {
     } catch { return $false }
 }
 
+$manifestPath = Join-Path $modelsDir 'manifest.json'
+try {
+    $manifest = (Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json).models
+    if (@($manifest).Count -ne 9) { throw 'Expected nine model records.' }
+} catch {
+    Err "Invalid model manifest: $($_.Exception.Message)"
+    exit 1
+}
 $needModels = $false
+foreach ($entry in $manifest) {
+    $weight = Join-Path $modelsDir $entry.file
+    if (-not (Test-Path -LiteralPath $weight)) { $needModels = $true; break }
+    if ((Get-Item -LiteralPath $weight).Length -ne $entry.bytes) { $needModels = $true; break }
+    if ((Get-FileHash -LiteralPath $weight -Algorithm SHA256).Hash -ne $entry.sha256) { $needModels = $true; break }
+}
 $ptFiles = Get-ChildItem $modelsDir -Filter '*.pt' -ErrorAction SilentlyContinue
 if (-not $ptFiles -or $ptFiles.Count -eq 0) {
     $needModels = $true
@@ -206,9 +226,10 @@ if (Test-Path $manifestPath) {
             else { Warn "Checksum mismatch: $($entry.file)"; $bad++ }
         }
         if ($bad -eq 0) { Ok "All $checked weights verified" }
-        else { Warn "$checked verified, $bad problem(s) - app may still run but results may be unreliable" }
+        else { Err "$checked verified, $bad problem(s). Setup stopped. Re-run to download fresh weights."; exit 1 }
     } catch {
-        Warn "Verification error: $($_.Exception.Message)"
+        Err "Verification error: $($_.Exception.Message)"
+        exit 1
     }
 }
 

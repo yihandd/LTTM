@@ -212,4 +212,4 @@ This build passes functional and UI validation, but has **not** undergone indepe
 
 ## Citation
 
-If this software helps your research, please consider citing the corresponding work. Model provenance and training configuration are described in [`models/manifest.json`](models/manifest.json).
+Citation details will be added when the corresponding publication is available. [`models/manifest.json`](models/manifest.json) records filenames, sizes, tissue classes and SHA-256 checksums; it is not a training configuration or an accuracy report.
