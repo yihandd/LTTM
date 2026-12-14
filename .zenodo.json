@@ -1,0 +1,50 @@
+{
+  "title": "LTTM: graphical software for segmentation and thickness phenotyping of rubber tree leaf tissues",
+  "description": "Leaf Tissue Thickness Measurement (LTTM) is a graphical application that combines instance segmentation of four leaf tissue classes with physical scale calibration, axis-based thickness calculation, mask inspection and batch export. This record archives the source code and the data tables supporting the accompanying manuscript, including per-image measurement exports, manual reference measurements, per-image pairing provenance and a reconstruction script.",
+  "creators": [
+    {
+      "name": "Dong, Yihan"
+    },
+    {
+      "name": "Wang, Xu"
+    },
+    {
+      "name": "Zhang, Ying"
+    },
+    {
+      "name": "Huang, Xiao"
+    },
+    {
+      "name": "Meng, Qingwei"
+    },
+    {
+      "name": "Wang, Xiangjun"
+    },
+    {
+      "name": "Li, Yanjie"
+    },
+    {
+      "name": "Gao, Xinsheng"
+    },
+    {
+      "name": "Li, Weiguo"
+    },
+    {
+      "name": "Liu, Wei"
+    },
+    {
+      "name": "Zhang, Yuanyuan"
+    }
+  ],
+  "license": "AGPL-3.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "keywords": [
+    "plant phenomics",
+    "leaf anatomy",
+    "instance segmentation",
+    "tissue thickness",
+    "YOLO",
+    "graphical software"
+  ]
+}

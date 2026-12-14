@@ -215,3 +215,23 @@ This build passes functional and UI validation, but has **not** undergone indepe
 ## Citation
 
 Citation details will be added when the corresponding publication is available. [`models/manifest.json`](models/manifest.json) records filenames, sizes, tissue classes and SHA-256 checksums; it is not a training configuration or an accuracy report.
+
+## License
+
+This project is released under the **GNU Affero General Public License v3.0** (AGPL-3.0).
+See [LICENSE](LICENSE) for the full text. The licence covers the source code in this
+repository. Model weight files and third-party dependencies remain subject to their own
+terms; in particular, the segmentation models were trained with the Ultralytics YOLO
+framework, which is distributed under the AGPL-3.0.
+
+## Data availability
+
+The data tables supporting the accompanying manuscript are provided in
+[`data/Supplementary_Data_S1_Raw_data.zip`](data/Supplementary_Data_S1_Raw_data.zip) (1.5 MB,
+SHA-256 `dd4d4df3de8e77955d3ac6241fcea093c019b0e30b1c7689db464360834e347b`). They comprise per-image measurement exports for the 680 analysed
+images (nine models), the manual reference measurements, per-image pairing provenance,
+leaf-level means, the model-comparison source tables and the scripts used to reconstruct
+the reported metrics. See [data/README.md](data/README.md) for the file inventory.
+
+Archived releases are deposited on Zenodo and receive a DOI; the DOI for the release
+matching the manuscript will be cited in the Data availability statement of the article.
