@@ -1,0 +1,229 @@
+{
+  "timestamp_utc": "2026-12-13T11:15:21.396097+00:00",
+  "authorization": "User explicitly requested original CSV software-version metadata be changed to manuscript version 1.0.0.",
+  "scope": "27 raw LTTM export CSVs listed in paired_support_inventory.json",
+  "operation": "Metadata-label correction only. No experiment rerun; all non-version bytes and parsed cell values preserved.",
+  "before_version": "2.0.0-preview",
+  "after_version": "1.0.0",
+  "files": [
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo11m\\2-2736_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo11m\\2-2736_results.csv",
+      "records_changed": 27,
+      "before_sha256": "3b686863029cc2d4844caea77f0a6f395ea4d4431d51ddb7a583bdae7bbe9f76",
+      "after_sha256": "c413be41e591d75c610a4f0c0b499de020c8af0bfb787cce671c18d379107e77",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo11m\\2-3200_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo11m\\2-3200_results.csv",
+      "records_changed": 347,
+      "before_sha256": "e1486340db388cc1ecafe9223df214627d249c25dc19f5a72582324ffb55d17d",
+      "after_sha256": "18902f1c583b840145af81a4eee35d43008639fc0d4bcd1483c7568384937172",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo11m\\3-2_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo11m\\3-2_results.csv",
+      "records_changed": 386,
+      "before_sha256": "e6924a1a6e312e85b0dfd7200f8933056abd2509b654a4ec9dd19f5bebad8d6e",
+      "after_sha256": "222c5ab5ebf285180feb26ab3ee5a1a0005803f84d1f0122674a3aaff527f989",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo11n\\2-2736_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo11n\\2-2736_results.csv",
+      "records_changed": 27,
+      "before_sha256": "199ae73149e95a7a3217ccdbc6c24ba3895bfb9eb5b36b4bc8969bed8892fd27",
+      "after_sha256": "cd783fb5934bdf8f84e3aab714047c6b36da03a80927e2ebca42a16a14800838",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo11n\\2-3200_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo11n\\2-3200_results.csv",
+      "records_changed": 347,
+      "before_sha256": "c6cc3304a36d63265b5ef5742b24e5df7d07dab79efd82fd48b9cde6f4c85599",
+      "after_sha256": "040abe3367f0333e23adb30ae57ef5e173dec050ec4c0745c16b7024443d4cd4",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo11n\\3-2_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo11n\\3-2_results.csv",
+      "records_changed": 386,
+      "before_sha256": "6581047ec1bc880e0de35610d5cd3f7bd865731b1314321e9845736db2afe4d0",
+      "after_sha256": "1182825519a9c096f9dd0b6cc24b5d5070fdae48b172ff9987958de629c5ecfc",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo11s\\2-2736_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo11s\\2-2736_results.csv",
+      "records_changed": 27,
+      "before_sha256": "58e2ee39211a623c503d4b23bf7d1509560bea0487edde4745868b22dc5ebcad",
+      "after_sha256": "d55ec74f4d2c452135ca3b72a86d136e265a096ef64e31eca14718f554ff4056",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo11s\\2-3200_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo11s\\2-3200_results.csv",
+      "records_changed": 347,
+      "before_sha256": "8a10c445c137b181b444674c906f09da1556eed01c19ad18a86a8b1f70fbecc4",
+      "after_sha256": "37759761d05aa6c5db58e0d66203b68fde770ee8245bf21752e1ae623c7542d4",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo11s\\3-2_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo11s\\3-2_results.csv",
+      "records_changed": 386,
+      "before_sha256": "b2137ef4f0373c1aceba2ed92def51d58bde206df7c50bf586e34dd3e7af8c0c",
+      "after_sha256": "c501aee77e03e55a3faec7113744db86edb5ed0246c2eb55a194d149585d679b",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo26m\\2-2736_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo26m\\2-2736_results.csv",
+      "records_changed": 27,
+      "before_sha256": "28bfe57a0c0ccdda00017c85fece26249fd836d49aadbfefd57c57d86f29cc11",
+      "after_sha256": "f7d32f358d3483d663c012d87f88f9d17b1f5c075a45f0d4c4f374421ae83c43",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo26m\\2-3200_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo26m\\2-3200_results.csv",
+      "records_changed": 347,
+      "before_sha256": "c0c0c91c80f7a21f4781b86ccdebd2f4b879e6188ad4d7685f2283aa4766d893",
+      "after_sha256": "3447f1d701b22fe5e0a891246e2b36c6f7887cca62d2b135f359bf7400bde492",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo26m\\3-2_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo26m\\3-2_results.csv",
+      "records_changed": 386,
+      "before_sha256": "9e794b71f073fad8a951bf2a7956e73ce8dd78385b190df5de8420ce82f7a2ae",
+      "after_sha256": "b9b5447d8a2fae5745de43d669f2790ae93ca9bc6ba1f2f6698754c2195e1258",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo26n\\2-2736_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo26n\\2-2736_results.csv",
+      "records_changed": 27,
+      "before_sha256": "b9083cd7f726fc40f1bec22fdc30ba4c90275ecdd4e11e6598ea8167c7382261",
+      "after_sha256": "71c7362a3ce7cc9033835f178da6458d5bdeb9e09ee8ecf41753446b6b197793",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo26n\\2-3200_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo26n\\2-3200_results.csv",
+      "records_changed": 347,
+      "before_sha256": "0a434686e1c0cc30eb08d8cc4bc5b59bb825a1d675236fb874da29bf6816de96",
+      "after_sha256": "3d1a64cd5fe6b1020662df17b0788811d721144379f3c931cfd584b026a60770",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo26n\\3-2_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo26n\\3-2_results.csv",
+      "records_changed": 386,
+      "before_sha256": "36fce9bbc180202cedf12be7258934ff57bffefed30dee5a36ec9cf6fba50fae",
+      "after_sha256": "f47723d706a678147d5d21915818ffd4203f6e79a6769a7e34fa22d6665513ab",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo26s\\2-2736_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo26s\\2-2736_results.csv",
+      "records_changed": 27,
+      "before_sha256": "1eb80436cefe02c47de1668662775f9cf4314493b6f72c4d7b9d90b19125f963",
+      "after_sha256": "4f5c8788eb0640f106a5723c2d76df85b6b9c060c94b2d69d15d3fde8b2bfd1e",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo26s\\2-3200_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo26s\\2-3200_results.csv",
+      "records_changed": 347,
+      "before_sha256": "2a7ecaf7133c6a29550f500bc979ca5715962ba8e487aa9c22640a5ee9f797f9",
+      "after_sha256": "295306f570a874db6a4bbe0a55309f54552bdb066518918fd3796dbc56d69776",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolo26s\\3-2_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolo26s\\3-2_results.csv",
+      "records_changed": 386,
+      "before_sha256": "45294d91d8d42cd7c83a64ad7e0adb86f0a6caed0d0d46358ad02bf18fdb6732",
+      "after_sha256": "a9715c38f91ac317039d141bd3e73a912f251f4c2bfe5f8f76c130543595dcf4",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolov8m\\2-2736_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolov8m\\2-2736_results.csv",
+      "records_changed": 27,
+      "before_sha256": "26cb71ffd292974f3c59f6838d53f40ffc257594f2201542b9a27df9fe9d0ae7",
+      "after_sha256": "87e77c365f711b765ad9bf9dcc26758fb91eaed7808713ca2a8da0d371f89685",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolov8m\\2-3200_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolov8m\\2-3200_results.csv",
+      "records_changed": 347,
+      "before_sha256": "d24386580ba71bb189bb00e0069c84bbaf916ca103acd10338cf4eae1ccf010b",
+      "after_sha256": "4c5df7d7e4ee0212ab97f317be3070bc6a06b0f9672e1217d159891eb3c40011",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolov8m\\3-2_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolov8m\\3-2_results.csv",
+      "records_changed": 386,
+      "before_sha256": "eb75584b193bb915b57ad50a585d7370327e7daa77f5d1958e51de19f719fca0",
+      "after_sha256": "47a63675d66b1be3cbaaf73b1e80cf3178ddc767b8085a0ceec337f80732087a",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolov8n\\2-2736_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolov8n\\2-2736_results.csv",
+      "records_changed": 27,
+      "before_sha256": "3145c8b8781709a747ae829c45a7384950bc27209c8a71e0757cde4c5d9dde6c",
+      "after_sha256": "e00af06127559edb8d7abb7dc59bc8d2eca710714f226a95c60d57b2084c2dbb",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolov8n\\2-3200_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolov8n\\2-3200_results.csv",
+      "records_changed": 347,
+      "before_sha256": "d4a477472a1917f6b52a34360055c277764b9eb7673a5c792774704d9cff1352",
+      "after_sha256": "f20073430dadecdfb8db03f4fcfa7f7c62bf1154d6248a68752f4439f92bf7f9",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolov8n\\3-2_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolov8n\\3-2_results.csv",
+      "records_changed": 386,
+      "before_sha256": "b01b382f779fb888265dbf04dac3dffb7ddc5b27991d2d7f7b91e38c43297116",
+      "after_sha256": "5b4fa783deb195f72deb0b4fca7594aee9b4807bfbd652caf5098b10b537fcab",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolov8s\\2-2736_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolov8s\\2-2736_results.csv",
+      "records_changed": 27,
+      "before_sha256": "ad228f4052b74dbfff90eccf5424eaf90988e165008d302b000c2c506a674ee0",
+      "after_sha256": "5f399c725c07e0f51c19de54a77a0fcf0ad5ef2083fdda40eb604861947b4c00",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolov8s\\2-3200_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolov8s\\2-3200_results.csv",
+      "records_changed": 347,
+      "before_sha256": "c851d689bb7989479846f8ad31fae78c0017cac4ecc1334fa9fb7fdbebd5ac22",
+      "after_sha256": "0e42f1a10535df813b2baea013a34f690e21f234cb7224cd93d22fe712579764",
+      "only_version_field_changed": true
+    },
+    {
+      "source_path": "D:\\xjs\\leaf\\LTTM\\csv数据\\yolov8s\\3-2_results.csv",
+      "backup_path": "D:\\xjs\\leaf\\LTTM\\dsh修改文件\\CSV_version_before_1_0_0_20261213\\yolov8s\\3-2_results.csv",
+      "records_changed": 386,
+      "before_sha256": "c2c41689c8bbfde586b87d5f7347d327c8e1b4d254d569c7b99270da36f549b6",
+      "after_sha256": "fd8adb13edb690302674db20d624b6bd530f7f27cd708c051e467c419bab5f9f",
+      "only_version_field_changed": true
+    }
+  ],
+  "files_changed": 27,
+  "records_changed": 6840,
+  "complete": true
+}
