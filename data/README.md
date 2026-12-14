@@ -1,6 +1,6 @@
 # Data accompanying the LTTM manuscript
 
-This directory contains the data tables submitted to *Plant Phenomics* as Supplementary
+This directory contains the data tables prepared for submission to *Plant Phenomics* as Supplementary
 Data S1, in browsable form.
 
 | Path | Bytes |
@@ -74,10 +74,10 @@ The journal submission uses an identical archive packaged as a zip file
 
 ## Verification
 
-From this directory:
+From the repository root:
 
 ```
-python tools/reconstruct_paired_metrics.py .
+python data/Supplementary_Data_S1/tools/reconstruct_paired_metrics.py
 ```
 
 reproduces the reported total-thickness mean absolute difference range of 28.469-29.256 µm.

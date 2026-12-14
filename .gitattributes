@@ -16,3 +16,6 @@ models/*.pt filter=lfs diff=lfs merge=lfs -text
 *.png binary
 *.jpg binary
 *.jpeg binary
+
+# Keep archived data byte-identical to the journal supplementary files.
+data/Supplementary_Data_S1/** -text

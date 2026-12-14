@@ -227,11 +227,12 @@ framework, which is distributed under the AGPL-3.0.
 ## Data availability
 
 The data tables supporting the accompanying manuscript are provided in
-[`data/Supplementary_Data_S1_Raw_data.zip`](data/Supplementary_Data_S1_Raw_data.zip) (1.5 MB,
+[`data/Supplementary_Data_S1/`](data/Supplementary_Data_S1/) (the journal ZIP is 1.5 MB,
 SHA-256 `dd4d4df3de8e77955d3ac6241fcea093c019b0e30b1c7689db464360834e347b`). They comprise per-image measurement exports for the 680 analysed
 images (nine models), the manual reference measurements, per-image pairing provenance,
 leaf-level means, the model-comparison source tables and the scripts used to reconstruct
 the reported metrics. See [data/README.md](data/README.md) for the file inventory.
 
-Archived releases are deposited on Zenodo and receive a DOI; the DOI for the release
-matching the manuscript will be cited in the Data availability statement of the article.
+The accompanying data files are publicly available in this repository. A Zenodo
+archive and DOI for this update have not yet been created; the DOI will be added here
+and to the manuscript after archival deposit is complete.
